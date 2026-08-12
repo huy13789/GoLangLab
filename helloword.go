@@ -3,16 +3,11 @@ package main
 import "fmt"
 
 func main() {
-	var name string = "Golang"
-	var age int = 10
-
-	// 1. Sử dụng %T để xem kiểu dữ liệu
-	fmt.Printf("%T\n", name) // Kết quả: string
-	fmt.Printf("%T\n", age)  // Kết quả: int
-
-	// 2. Sử dụng %s để in giá trị
-	fmt.Printf("Ngôn ngữ: %s\n", name) // Kết quả: Ngôn ngữ: Golang
-
-	// 3. Trường hợp truyền sai kiểu cho %s
-	fmt.Printf("Tuổi: %s\n", age) // Kết quả: Tuổi: %!s(int=10) -> Báo lỗi do age là int, không phải string
+	arr := [...]int{1, 2, 3, 4, 5}
+	slice := arr[1:4] // [2, 3, 4]
+	for i, _ := range slice {
+		slice[i]++
+	}
+	fmt.Println(slice) // [3, 4, 5]
+	fmt.Println(arr)   // [1, 3, 4, 5, 5]
 }
